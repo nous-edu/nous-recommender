@@ -15,7 +15,7 @@ jobs:
     name: Build y pruebas (Java)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: ¿Existe el proyecto?
         id: check
