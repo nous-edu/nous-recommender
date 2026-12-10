@@ -1,0 +1,18 @@
+## Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+out/
+
+## Secretos
+.env
+application-local.yml
+application-local.properties
+
+## SO
+.DS_Store
+Thumbs.db
