@@ -8,7 +8,7 @@ Servicio de **Nous** para el test vocacional y la recomendación de carreras.
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
 | **Equipo** | `java` — JV-1 |
 | **Puerto local** | 8081 |
-| **Contrato** | [02-arquitectura.md](https://github.com/rumbo-edu/nous-docs/blob/develop/02-arquitectura.md#nous-recommender) |
+| **Contrato** | [02-arquitectura.md](https://github.com/nous-edu/nous-docs/blob/develop/02-arquitectura.md#nous-recommender) |
 
 ## Cómo funciona
 1. El estudiante responde preguntas; cada opción suma puntos a una o más áreas **RIASEC**
@@ -25,7 +25,7 @@ com.nous.recommender
 ├── adapter/out/       persistence (JPA, esquema recommender) · coreapi (cliente de nous-api-core)
 └── config/            composición de beans y seguridad JWT
 ```
-Guía completa: [03-arquitectura-hexagonal.md](https://github.com/rumbo-edu/nous-docs/blob/develop/03-arquitectura-hexagonal.md)
+Guía completa: [03-arquitectura-hexagonal.md](https://github.com/nous-edu/nous-docs/blob/develop/03-arquitectura-hexagonal.md)
 
 ## Endpoints
 | Método | Ruta | Rol |
