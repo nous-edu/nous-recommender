@@ -1,6 +1,6 @@
-# rumbo-recommender
+# nous-recommender
 
-Servicio de **Rumbo** para el test vocacional y la recomendación de carreras.
+Servicio de **Nous** para el test vocacional y la recomendación de carreras.
 
 | | |
 |---|---|
@@ -8,24 +8,24 @@ Servicio de **Rumbo** para el test vocacional y la recomendación de carreras.
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
 | **Equipo** | `java` — JV-1 |
 | **Puerto local** | 8081 |
-| **Contrato** | [02-arquitectura.md](https://github.com/rumbo-edu/rumbo-docs/blob/develop/02-arquitectura.md#rumbo-recommender) |
+| **Contrato** | [02-arquitectura.md](https://github.com/rumbo-edu/nous-docs/blob/develop/02-arquitectura.md#nous-recommender) |
 
 ## Cómo funciona
 1. El estudiante responde preguntas; cada opción suma puntos a una o más áreas **RIASEC**
    (Realista, Investigador, Artístico, Social, Emprendedor, Convencional).
 2. Se calcula el puntaje por área y se toman las 2–3 más altas.
-3. Se consultan en `rumbo-api-core` las carreras cuyo código RIASEC coincide y se ordenan por afinidad.
+3. Se consultan en `nous-api-core` las carreras cuyo código RIASEC coincide y se ordenan por afinidad.
 
 ## Arquitectura hexagonal
 ```
-com.rumbo.recommender
+com.nous.recommender
 ├── domain/            modelo RIASEC y ScoringPolicy (Java puro)
 ├── application/       port/in (casos de uso), port/out (puertos), service (implementación)
 ├── adapter/in/web     controladores REST
-├── adapter/out/       persistence (JPA, esquema recommender) · coreapi (cliente de rumbo-api-core)
+├── adapter/out/       persistence (JPA, esquema recommender) · coreapi (cliente de nous-api-core)
 └── config/            composición de beans y seguridad JWT
 ```
-Guía completa: [03-arquitectura-hexagonal.md](https://github.com/rumbo-edu/rumbo-docs/blob/develop/03-arquitectura-hexagonal.md)
+Guía completa: [03-arquitectura-hexagonal.md](https://github.com/rumbo-edu/nous-docs/blob/develop/03-arquitectura-hexagonal.md)
 
 ## Endpoints
 | Método | Ruta | Rol |
@@ -37,7 +37,7 @@ Guía completa: [03-arquitectura-hexagonal.md](https://github.com/rumbo-edu/rumb
 
 ## Correr en local
 ```bash
-# Base de datos desde rumbo-infra: docker compose up -d postgres
+# Base de datos desde nous-infra: docker compose up -d postgres
 ./mvnw spring-boot:run
 ./mvnw verify      # compila y corre pruebas
 ```
