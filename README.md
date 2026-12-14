@@ -4,7 +4,7 @@ Servicio de **Nous** para el test vocacional y la recomendación de carreras.
 
 | | |
 |---|---|
-| **Stack** | Java 21 · Spring Boot 3 · Spring Web · Data JPA · Security (JWT) · Flyway · PostgreSQL · JUnit 5 · ArchUnit · arquitectura hexagonal |
+| **Stack** | Java 21 · Spring Boot 4 · Spring Web · Data JPA · Security (JWT) · Flyway · PostgreSQL · JUnit 5 · ArchUnit · arquitectura hexagonal |
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
 | **Equipo** | `java` — JV-1 |
 | **Puerto local** | 8081 |
