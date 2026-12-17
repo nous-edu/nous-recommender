@@ -22,8 +22,16 @@ import java.util.Set;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import jakarta.servlet.DispatcherType;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableWebSecurity
 @EnableConfigurationProperties(JwtProperties.class)
 public class SecurityConfig {
 
@@ -60,6 +68,32 @@ public class SecurityConfig {
             return List.of();
         }
         return List.of(new SimpleGrantedAuthority("ROLE_" + rol));
+    }
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http,
+                                    JwtAuthenticationConverter jwtAuthenticationConverter)
+        throws Exception {
+        SecurityErrorHandler errores = new SecurityErrorHandler();
+
+        http
+            .csrf(AbstractHttpConfigurer::disable)
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(a -> a
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/test/questions").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/test/attempts").hasRole("Student")
+                .requestMatchers(HttpMethod.GET, "/api/test/attempts/me").hasRole("Student")
+                .anyRequest().denyAll())
+            .oauth2ResourceServer(o -> o
+                .jwt(j -> j.jwtAuthenticationConverter(jwtAuthenticationConverter))
+                .authenticationEntryPoint(errores)
+                .accessDeniedHandler(errores))
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint(errores)
+                .accessDeniedHandler(errores));
+
+        return http.build();
     }
 
 }
