@@ -7,33 +7,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
-@SpringBootTest(properties = {
-    "nous.security.jwt.secret=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-    "nous.security.jwt.issuer=nous-api-core"})
-@AutoConfigureMockMvc
-@Testcontainers
-class RecommenderApplicationTests {
-
-    // Misma versión mayor que nous-infra. La base se crea y se destruye con la prueba.
-    @Container
-    static final PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17");
-
-    @DynamicPropertySource
-    static void conectarALaBaseTemporal(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", postgres::getJdbcUrl);
-        registry.add("spring.datasource.username", postgres::getUsername);
-        registry.add("spring.datasource.password", postgres::getPassword);
-    }
+class RecommenderApplicationTests extends IntegrationTestBase {
 
     @Autowired
     private MockMvc mvc;
